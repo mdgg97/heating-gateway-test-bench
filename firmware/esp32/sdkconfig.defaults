@@ -1,0 +1,32 @@
+# --- Partitionen / OTA -------------------------------------------------------
+CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+
+# Firmware-Version (muss zu "version" im Release-Gate-Manifest passen)
+CONFIG_APP_PROJECT_VER_FROM_CONFIG=y
+CONFIG_APP_PROJECT_VER="1.5.0"
+
+# Rollback: neues Image muss sich nach dem Selbsttest gueltig melden,
+# sonst startet der Bootloader wieder das alte Image
+CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE=y
+
+# Anti-Rollback: entspricht "security_version" im Manifest (eFuse-Zaehler!)
+# ACHTUNG: eFuse-Bits sind nicht ruecksetzbar - erst auf Testgeraeten aktivieren.
+# CONFIG_BOOTLOADER_APP_ANTI_ROLLBACK=y
+# CONFIG_BOOTLOADER_APP_SECURE_VERSION=3
+
+# Secure Boot V2 + Flash-Verschluesselung (nur Serie; benoetigt ESP32 ab Chip-Rev. v3.0,
+# z. B. ESP32-WROOM-32E). Bootloader waechst -> Partitionstabelle auf 0x10000 schieben.
+# CONFIG_SECURE_BOOT_V2_ENABLED=y
+# CONFIG_SECURE_FLASH_ENC_ENABLED=y
+# CONFIG_PARTITION_TABLE_OFFSET=0x10000
+
+# --- Ethernet / Netzwerk -----------------------------------------------------
+CONFIG_ETH_ENABLED=y
+CONFIG_ETH_USE_ESP32_EMAC=y
+
+# --- Diagnose ----------------------------------------------------------------
+CONFIG_ESP_COREDUMP_ENABLE_TO_FLASH=y
+CONFIG_ESP_TASK_WDT_TIMEOUT_S=10
+CONFIG_LOG_DEFAULT_LEVEL_INFO=y
