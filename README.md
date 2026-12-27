@@ -8,12 +8,12 @@ Simulierter Prüfstand für ein Gebäude-Energie-Gateway in Python.
 * **Gateway-Logik** (Prüfling): Polling mit Wiederholungen und FCB-Handling, Plausibilitätsprüfungen, Alarme
 * **Release-Gate** für Firmware-Images: SHA-256, Produkt, Größe, SemVer, Downgrade-Schutz, Update-Pfad, Anti-Rollback (CLI mit Exit-Codes)
 * **Reinforcement Learning**: Q-Learning-Agent korrigiert die Heizkurve (Register 105 `flow_offset`) auf einem thermischen Gebäudemodell; Export der Strategie als C-Header für den ESP32
-* **192 pytest-Tests** auf Six-Sigma-Black-Belt-Niveau, automatisch in GitHub Actions (Python 3.10–3.13, ruff, JUnit-Berichte):
+* **192 pytest-Tests** mit statistischen Methoden aus Six Sigma (DOE, Hypothesentests, Sigma-Niveau), automatisch in GitHub Actions (Python 3.10–3.13, ruff, JUnit-Berichte):
   Funktionstests, Grenzwertanalyse, 19 Property-based Tests (Hypothesis, je 200 generierte Fälle), DOE (2^4 vollfaktoriell + 4×2×3), Statistik (Binomialmodell, gepaarter t-Test, Sigma-Niveau), Black-Box-Tests der CLIs, Rückverfolgbarkeit Testplan ↔ FMEA ↔ Code
 * **Mutationstest** (`tools/mutation_smoke.py`): 16 eingebaute Fehler, alle werden gefunden
 * **FMEA** mit RPZ und Testzuordnung ([docs/fmea.md](docs/fmea.md))
 * **ESP32-Firmware-Grundlage**: Boards, Entwicklungsumgebung, Bibliotheken, Pinbelegung ([docs/esp32.md](docs/esp32.md), [firmware/esp32/](firmware/esp32/))
-* **Dokumentation**: [Testplan](docs/testplan.md), [HIL-Prüfstand-Checkliste](docs/hil-checklist.md), [FMEA](docs/fmea.md), [Hata raporu / Fehlerbericht](docs/hata-raporu.md)
+* **Dokumentation**: [Testplan](docs/testplan.md), [HIL-Prüfstand-Checkliste](docs/hil-checklist.md), [FMEA](docs/fmea.md), [Fehlerbericht](docs/fehlerbericht.md)
 
 ## Schnellstart
 
@@ -99,6 +99,6 @@ Kein wireless M-Bus, keine Verschlüsselung, keine DIFE/VIFE-Erweiterungen (werd
 
 ---
 
-### Türkçe özet
+### English summary
 
-Bina enerji gateway'i için Python ile simüle edilmiş bir test tezgâhı: EN 13757-3 M-Bus codec'i (checksum kontrolü), ısı sayacı ve ısıtma kontrolcüsü simülatörleri, hata enjeksiyonu (yanıt yok, hatalı checksum, donmuş sayaç, yer değiştirmiş sensörler) ve firmware imajları için release gate (SHA-256, sürüm, downgrade koruması). Q-Learning ile ısıtma eğrisini düzelten bir pekiştirmeli öğrenme ajanı ve ESP32 için kart, ortam, kütüphane ve pin bilgileri de var. Six Sigma Black Belt yaklaşımıyla 192 pytest testi (sınır değer, property-based, DOE, istatistik, black-box, izlenebilirlik) ve mutasyon testi GitHub Actions'ta çalışır; test planı, FMEA, HIL checklist'i ve hata raporu `docs/` klasöründedir.
+A simulated test bench in Python for a building energy gateway: an EN 13757-2/-3 M-Bus codec with checksum checks, heat meter and heating controller simulators, fault injection (no response, bad checksum, frozen meter, swapped sensors) and a release gate for firmware images (SHA-256, version, downgrade and rollback protection). A small Q-learning agent corrects the heating curve, and the ESP32 board, toolchain and pin assignment are documented. 192 pytest tests (boundary values, property-based, DOE, statistics, black-box, traceability) and a mutation test run in GitHub Actions. Test plan, FMEA, HIL checklist and bug report are in `docs/`.

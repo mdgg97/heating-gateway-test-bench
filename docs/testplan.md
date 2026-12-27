@@ -28,7 +28,7 @@ Nachweisen, dass das Gateway
 
 ## 3. Testfälle
 
-Die IDs sind den automatisierten Tests zugeordnet (Datei::Testfunktion). Alle Tests müssen grün sein (Anzahl siehe README). Seit Version 0.2 enthalten mehrere Tests zusätzlich Regressionsprüfungen für die im [Fehlerbericht](hata-raporu.md) beschriebenen Fehler.
+Die IDs sind den automatisierten Tests zugeordnet (Datei::Testfunktion). Alle Tests müssen grün sein (Anzahl siehe README). Seit Version 0.2 enthalten mehrere Tests zusätzlich Regressionsprüfungen für die im [Fehlerbericht](fehlerbericht.md) beschriebenen Fehler.
 
 ### 3.1 M-Bus-Codec (`tests/test_mbus.py`)
 
